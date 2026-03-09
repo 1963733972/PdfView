@@ -1,0 +1,32 @@
+{
+  "name": "pdf-view-mac-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Electron + Vue PDF preview prototype with a Mac-inspired desktop UI.",
+  "productName": "PdfView",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "vue-tsc --noEmit && electron-vite build",
+    "pack:win": "node scripts/package-win.cjs",
+    "build:win": "npm run build && npm run pack:win",
+    "test:unit": "tsc -p tsconfig.test.json && node --test .test-dist/tests/**/*.test.js",
+    "preview": "electron-vite preview",
+    "postinstall": "node scripts/ensure-electron.cjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "pinia": "^3.0.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "electron": "^35.1.4",
+    "electron-vite": "^3.1.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.1",
+    "vue-tsc": "^2.2.8"
+  }
+}
